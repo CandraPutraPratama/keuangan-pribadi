@@ -256,3 +256,122 @@ table th {
 .laporan-filter {
   grid-template-columns: 1fr 1fr auto;
 }
+
+/* Responsive Layout */
+@media (max-width: 992px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .laporan-filter {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filter-actions {
+    align-items: end;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 16px;
+  }
+
+  .sidebar a {
+    display: inline-block;
+    margin-right: 6px;
+    margin-bottom: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .content {
+    padding: 18px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .card {
+    padding: 16px;
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 800px;
+  }
+
+  .filter-form {
+    grid-template-columns: 1fr;
+  }
+
+  .laporan-filter {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-actions .btn {
+    text-align: center;
+  }
+
+  .btn {
+    margin-bottom: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    text-align: center;
+  }
+
+  .sidebar a {
+    display: block;
+    margin-right: 0;
+  }
+
+  .content {
+    padding: 14px;
+  }
+
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .header p {
+    font-size: 14px;
+  }
+
+  .summary-card {
+    padding: 18px;
+  }
+
+  .summary-card p {
+    font-size: 22px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea,
+  .filter-group input,
+  .filter-group select {
+    font-size: 14px;
+  }
+}
