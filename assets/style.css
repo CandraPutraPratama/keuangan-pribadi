@@ -214,3 +214,41 @@ table th {
 .balance-card {
   border-left: 6px solid #2563eb;
 }
+
+.filter-form {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+  margin: 18px 0;
+  padding: 18px;
+  background: #f9fafb;
+  border-radius: 12px;
+}
+
+.filter-group label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #374151;
+}
+
+.filter-group input,
+.filter-group select {
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+  border-color: #2563eb;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 8px;
+}

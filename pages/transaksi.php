@@ -1,6 +1,11 @@
 <?php
 include '../config/database.php';
 
+$search = isset($_GET['search']) ? $_GET['search'] : '';
+$tipe = isset($_GET['tipe']) ? $_GET['tipe'] : '';
+$tanggal_awal = isset($_GET['tanggal_awal']) ? $_GET['tanggal_awal'] : '';
+$tanggal_akhir = isset($_GET['tanggal_akhir']) ? $_GET['tanggal_akhir'] : '';
+
 $query = "
     SELECT 
         transaksi.id,
@@ -11,10 +16,39 @@ $query = "
         kategori.nama_kategori
     FROM transaksi
     JOIN kategori ON transaksi.kategori_id = kategori.id
-    ORDER BY transaksi.tanggal DESC, transaksi.id DESC
+    WHERE 1=1
 ";
 
-$result = pg_query($conn, $query);
+$params = [];
+$param_index = 1;
+
+if (!empty($search)) {
+    $query .= " AND transaksi.keterangan ILIKE $" . $param_index;
+    $params[] = "%" . $search . "%";
+    $param_index++;
+}
+
+if (!empty($tipe)) {
+    $query .= " AND transaksi.tipe = $" . $param_index;
+    $params[] = $tipe;
+    $param_index++;
+}
+
+if (!empty($tanggal_awal)) {
+    $query .= " AND transaksi.tanggal >= $" . $param_index;
+    $params[] = $tanggal_awal;
+    $param_index++;
+}
+
+if (!empty($tanggal_akhir)) {
+    $query .= " AND transaksi.tanggal <= $" . $param_index;
+    $params[] = $tanggal_akhir;
+    $param_index++;
+}
+
+$query .= " ORDER BY transaksi.tanggal DESC, transaksi.id DESC";
+
+$result = pg_query_params($conn, $query, $params);
 ?>
 
 <!DOCTYPE html>
@@ -44,6 +78,54 @@ $result = pg_query($conn, $query);
 
         <div class="card">
             <a href="tambah_transaksi.php" class="btn btn-primary">+ Tambah Transaksi</a>
+
+            <form method="GET" class="filter-form">
+                <div class="filter-group">
+                    <label>Search Keterangan</label>
+                    <input 
+                        type="text" 
+                        name="search" 
+                        placeholder="Contoh: makan, gaji, internet"
+                        value="<?= htmlspecialchars($search); ?>"
+                    >
+                </div>
+
+                <div class="filter-group">
+                    <label>Tipe</label>
+                    <select name="tipe">
+                        <option value="">Semua Tipe</option>
+                        <option value="pemasukan" <?= $tipe == 'pemasukan' ? 'selected' : ''; ?>>
+                            Pemasukan
+                        </option>
+                        <option value="pengeluaran" <?= $tipe == 'pengeluaran' ? 'selected' : ''; ?>>
+                            Pengeluaran
+                        </option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Tanggal Awal</label>
+                    <input 
+                        type="date" 
+                        name="tanggal_awal" 
+                        value="<?= htmlspecialchars($tanggal_awal); ?>"
+                    >
+                </div>
+
+                <div class="filter-group">
+                    <label>Tanggal Akhir</label>
+                    <input 
+                        type="date" 
+                        name="tanggal_akhir" 
+                        value="<?= htmlspecialchars($tanggal_akhir); ?>"
+                    >
+                </div>
+
+                <div class="filter-actions">
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                    <a href="transaksi.php" class="btn btn-secondary">Reset</a>
+                </div>
+            </form>
 
             <table>
                 <thead>
@@ -90,7 +172,7 @@ $result = pg_query($conn, $query);
 
                     <?php if (pg_num_rows($result) == 0) : ?>
                     <tr>
-                        <td colspan="7" style="text-align:center;">Belum ada data transaksi.</td>
+                        <td colspan="7" style="text-align:center;">Data transaksi tidak ditemukan.</td>
                     </tr>
                     <?php endif; ?>
                 </tbody>
