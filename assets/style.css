@@ -251,6 +251,11 @@ table th {
 .filter-actions {
   display: flex;
   gap: 8px;
+  align-items: flex-end;
+}
+
+.filter-actions .btn {
+  margin-bottom: 0;
 }
 
 .laporan-filter {
